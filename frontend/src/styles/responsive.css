@@ -1,0 +1,169 @@
+/*
+|==========================================================================
+| Responsive Breakpoints
+|==========================================================================
+*/
+
+/* ── Navbar ─────────────────────────────────────────────────────────────
+|
+| Class names MUST match exactly what the Navbar component renders.
+| Component uses: navbar-hamburger, navbar-desktop-links, navbar-desktop-right
+| Mobile menu open/close is handled by React state, NOT by CSS here.
+|
+*/
+
+@media (max-width: 768px) {
+
+  /*
+  | On mobile: hide the desktop navigation block and right-side controls.
+  | These are set to `display:flex` by their inline style objects —
+  | we need !important to override those inline values.
+  */
+  .navbar-desktop-links {
+    display: none !important;
+  }
+
+  .navbar-desktop-right {
+    display: none !important;
+  }
+
+  /*
+  | On mobile: show the hamburger button.
+  | The component's inline style object for `.hamburger` intentionally
+  | omits `display`, so no !important is needed here.
+  */
+  .navbar-hamburger {
+    display: flex;
+  }
+
+  /*
+  | The mobile menu open/close is handled entirely by React state.
+  | style={{ display: menuOpen ? 'flex' : 'none' }}
+  | We do NOT add a CSS rule here for the toggle — that's React's job.
+  |
+  | This rule only ensures the menu never bleeds onto desktop
+  | if something goes wrong with the JS state:
+  */
+  .navbar-mobile-menu {
+    width: 100%;
+  }
+
+}
+
+@media (min-width: 769px) {
+
+  /*
+  | On desktop: force-hide the hamburger.
+  | Always use !important here to reliably override any inline style
+  | that might have been set on this element.
+  */
+  .navbar-hamburger {
+    display: none !important;
+  }
+
+  /*
+  | On desktop: force-hide the mobile menu entirely, regardless of
+  | React state. This is a safety net — if menuOpen is somehow true
+  | on desktop (e.g. user resized the window), the menu stays hidden.
+  | We override the inline style with !important.
+  */
+  .navbar-mobile-menu {
+    display: none !important;
+  }
+
+  /*
+  | On desktop: ensure the desktop blocks are visible.
+  | These do not have a default inline `display` value in the
+  | component, so !important is not strictly needed — but it is
+  | added for explicitness and resilience.
+  */
+  .navbar-desktop-links {
+    display: flex !important;
+  }
+
+  .navbar-desktop-right {
+    display: flex !important;
+  }
+
+}
+
+/* ── Admin sidebar ──────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .admin-root         { flex-direction: column; }
+  .admin-sidebar      { width: 100%; height: auto; position: relative; flex-direction: row; padding: 12px 16px; }
+  .admin-sidebar-nav  { flex-direction: row; flex-wrap: wrap; gap: 4px; flex: 1; }
+  .admin-sidebar-footer { display: none; }
+  .admin-sidebar-brand  { margin-bottom: 0; border: none; padding: 0; }
+  .admin-nav-section    { display: none; }
+}
+
+/* ── Grid layouts ──────────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Tables ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .table-card { overflow-x: auto; }
+  .table      { min-width: 560px; }
+}
+
+/* ── Forms ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .form-actions { flex-direction: column; }
+  .form-actions > * { width: 100%; }
+  .auth-card { padding: var(--space-6); }
+}
+
+/* ── Page headers ───────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .page-header { flex-direction: column; align-items: flex-start; }
+  .page-title  { font-size: var(--text-xl); }
+}
+
+/* ── Section spacing ────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .section        { padding: var(--space-10) var(--space-4); }
+  .section-header { flex-direction: column; align-items: flex-start; }
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions > * { text-align: center; }
+  .hero-stats   { gap: var(--space-5); }
+}
+
+/* ── Search toolbar ─────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .search-toolbar       { padding: var(--space-3) var(--space-4); }
+  .search-toolbar-left  { flex-direction: column; align-items: stretch; width: 100%; }
+  .search-toolbar-right { width: 100%; justify-content: flex-end; }
+  .search-bar           { max-width: 100%; }
+}
+
+/* ── Modals ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 540px) {
+  .modal-box { padding: var(--space-6) var(--space-5); margin: var(--space-4); width: calc(100% - 32px) !important; }
+}
+
+/* ── Toasts ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .toast-stack { left: var(--space-3); right: var(--space-3); bottom: var(--space-4); }
+  .toast       { max-width: none; }
+}

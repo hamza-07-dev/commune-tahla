@@ -1,0 +1,67 @@
+/*
+|==========================================================================
+| Base Styles — Reset + Typography + Global Rules
+|==========================================================================
+*/
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family:              var(--font-sans);
+  font-size:                var(--text-base);
+  line-height:              var(--leading-normal);
+  color:                    var(--color-text-primary);
+  background:               var(--color-bg);
+  -webkit-font-smoothing:   antialiased;
+  -moz-osx-font-smoothing:  grayscale;
+}
+
+/* ── Typography scale ──────────────────────────────────────────────── */
+
+h1 { font-size: var(--text-3xl); font-weight: var(--weight-black); line-height: var(--leading-tight); }
+h2 { font-size: var(--text-2xl); font-weight: var(--weight-bold);  line-height: var(--leading-tight); }
+h3 { font-size: var(--text-xl);  font-weight: var(--weight-bold);  line-height: var(--leading-snug);  }
+h4 { font-size: var(--text-lg);  font-weight: var(--weight-semi);  line-height: var(--leading-snug);  }
+h5 { font-size: var(--text-md);  font-weight: var(--weight-semi);  }
+h6 { font-size: var(--text-base);font-weight: var(--weight-semi);  }
+
+p  { line-height: var(--leading-loose); color: var(--color-text-secondary); }
+
+a  { color: var(--color-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+strong { font-weight: var(--weight-semi); }
+
+img, video { max-width: 100%; display: block; }
+
+button { font-family: var(--font-sans); cursor: pointer; }
+input, textarea, select { font-family: var(--font-sans); }
+
+/* ── Focus ring (accessibility) ─────────────────────────────────────── */
+:focus-visible {
+  outline:        2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius:  var(--radius-sm);
+}
+
+/* ── Selection colour ───────────────────────────────────────────────── */
+::selection {
+  background: var(--color-primary-light);
+  color:      var(--color-primary);
+}
+
+/* ── Custom scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
